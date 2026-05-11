@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claudeマスター講座｜nomamaのやさしい教室</title>
+<meta name="description" content="むずかしい言葉ゼロ。クイズで楽しく覚える、Claude（クロード）の使い方講座。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracotta:#c25b3f;
+  --terracotta-soft:#d97a5e;
+  --forest:#1f6f5e;
+  --forest-soft:#3a917f;
+  --cream:#faf6f1;
+  --cream-deep:#f5e6db;
+  --ink:#3a2e2a;
+  --ink-soft:#6b5d57;
+  --gold:#d9a441;
+  --success:#2d8f5e;
+  --warn:#d97a5e;
+  --shadow:0 8px 24px rgba(58,46,42,.08);
+  --shadow-strong:0 12px 32px rgba(58,46,42,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Zen Maru Gothic','Noto Sans JP',system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  font-size:18px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:780px;margin:0 auto;padding:24px 20px 80px;min-height:100vh}
+.brand{
+  text-align:center;
+  font-weight:700;
+  color:var(--terracotta);
+  font-size:14px;
+  letter-spacing:.18em;
+  margin-bottom:12px;
+}
+.progress-bar-wrap{
+  background:var(--cream-deep);
+  border-radius:999px;
+  height:14px;
+  overflow:hidden;
+  margin-bottom:24px;
+  box-shadow:inset 0 2px 4px rgba(58,46,42,.06);
+}
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--forest-soft),var(--forest));
+  border-radius:999px;
+  transition:width .6s ease;
+}
+.screen{
+  background:white;
+  border-radius:28px;
+  padding:40px 32px;
+  box-shadow:var(--shadow);
+  animation:fadeUp .5s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+h1{
+  font-size:32px;
+  font-weight:900;
+  line-height:1.4;
+  color:var(--terracotta);
+  margin-bottom:16px;
+  letter-spacing:.01em;
+}
+h2{
+  font-size:26px;
+  font-weight:900;
+  line-height:1.5;
+  color:var(--forest);
+  margin-bottom:20px;
+}
+h3{
+  font-size:22px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+p{font-size:19px;margin-bottom:16px;color:var(--ink)}
+.lead{font-size:21px;line-height:1.85;color:var(--ink)}
+.btn{
+  display:inline-block;
+  background:var(--terracotta);
+  color:white;
+  font-family:inherit;
+  font-weight:700;
+  font-size:20px;
+  border:none;
+  padding:18px 36px;
+  border-radius:16px;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:transform .15s ease, box-shadow .15s ease, background .2s ease;
+  text-decoration:none;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-strong)}
+.btn:active{transform:translateY(0)}
+.btn.sub{
+  background:white;
+  color:var(--terracotta);
+  border:2px solid var(--cream-deep);
+}
+.btn.forest{background:var(--forest)}
+.btn.ghost{
+  background:transparent;
+  color:var(--ink-soft);
+  box-shadow:none;
+  font-size:16px;
+  padding:12px 20px;
+}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:32px}
+.row.between{justify-content:space-between}
+.icon-circle{
+  width:96px;height:96px;
+  background:var(--cream-deep);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:56px;
+  margin:0 auto 24px;
+}
+.map-grid{
+  display:grid;
+  gap:18px;
+  margin-top:24px;
+}
+.map-card{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  background:var(--cream);
+  border:2px solid transparent;
+  border-radius:20px;
+  padding:24px 22px;
+  cursor:pointer;
+  transition:all .2s ease;
+  text-align:left;
+  width:100%;
+  font-family:inherit;
+}
+.map-card:hover{border-color:var(--terracotta-soft);background:white;transform:translateX(4px)}
+.map-card .num{
+  flex:0 0 56px;height:56px;
+  background:var(--terracotta);
+  color:white;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:22px;
+}
+.map-card.done .num{background:var(--success)}
+.map-card.locked{opacity:.5;cursor:not-allowed}
+.map-card.locked:hover{transform:none;border-color:transparent}
+.map-card .body{flex:1}
+.map-card .title{font-size:21px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.map-card .meta{font-size:15px;color:var(--ink-soft)}
+.map-card .check{font-size:28px;color:var(--success)}
+.story-illust{
+  text-align:center;
+  font-size:84px;
+  margin:8px 0 24px;
+  filter:drop-shadow(0 6px 12px rgba(58,46,42,.1));
+}
+.story-body{
+  background:var(--cream);
+  padding:24px 24px;
+  border-radius:20px;
+  margin:24px 0;
+  font-size:20px;
+  line-height:1.9;
+}
+.story-body ul{padding-left:8px;list-style:none}
+.story-body li{
+  padding:10px 0 10px 36px;
+  position:relative;
+  font-size:19px;
+}
+.story-body li::before{
+  content:"♡";
+  position:absolute;left:8px;top:10px;
+  color:var(--terracotta);
+  font-size:20px;
+}
+.callout{
+  background:#fff7ed;
+  border-left:5px solid var(--gold);
+  padding:18px 22px;
+  border-radius:12px;
+  margin:20px 0;
+  font-size:18px;
+  line-height:1.8;
+}
+.callout strong{color:var(--terracotta)}
+.q-num{
+  display:inline-block;
+  background:var(--forest);
+  color:white;
+  padding:6px 16px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:15px;
+  margin-bottom:16px;
+}
+.q-text{
+  font-size:24px;
+  font-weight:700;
+  line-height:1.6;
+  color:var(--ink);
+  margin-bottom:24px;
+}
+.choices{display:grid;gap:14px;margin-bottom:24px}
+.choice{
+  background:var(--cream);
+  border:2px solid transparent;
+  border-radius:16px;
+  padding:18px 22px;
+  font-size:19px;
+  font-family:inherit;
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  display:flex;align-items:center;gap:16px;
+  transition:all .15s ease;
+  width:100%;
+  line-height:1.6;
+}
+.choice:hover:not(.disabled){border-color:var(--terracotta-soft);background:white}
+.choice .label{
+  flex:0 0 36px;height:36px;
+  background:white;
+  border:2px solid var(--cream-deep);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:var(--terracotta);
+}
+.choice.correct{
+  background:#e8f5ee;border-color:var(--success);
+}
+.choice.correct .label{background:var(--success);color:white;border-color:var(--success)}
+.choice.wrong{
+  background:#fdecec;border-color:var(--warn);
+}
+.choice.wrong .label{background:var(--warn);color:white;border-color:var(--warn)}
+.choice.disabled{cursor:not-allowed;opacity:.7}
+.feedback{
+  border-radius:16px;
+  padding:20px 22px;
+  margin:8px 0 16px;
+  display:none;
+  animation:fadeUp .3s ease;
+}
+.feedback.show{display:block}
+.feedback.ok{background:#e8f5ee;color:var(--success)}
+.feedback.no{background:#fdecec;color:#a64529}
+.feedback .head{font-size:22px;font-weight:900;margin-bottom:8px}
+.feedback .body{font-size:18px;line-height:1.8;color:var(--ink)}
+.score-circle{
+  width:200px;height:200px;
+  border-radius:50%;
+  background:conic-gradient(var(--success) 0deg, var(--cream-deep) 0deg);
+  display:flex;align-items:center;justify-content:center;
+  margin:24px auto;
+  position:relative;
+}
+.score-circle::before{
+  content:"";
+  position:absolute;
+  inset:14px;
+  background:white;
+  border-radius:50%;
+}
+.score-circle .val{
+  position:relative;
+  font-size:48px;
+  font-weight:900;
+  color:var(--forest);
+}
+.score-circle .val small{font-size:20px;font-weight:700;color:var(--ink-soft)}
+.cert{
+  background:linear-gradient(135deg,#fff7ed,#fce8d4);
+  border:4px double var(--gold);
+  border-radius:20px;
+  padding:40px 28px;
+  text-align:center;
+  margin:24px 0;
+}
+.cert .crest{font-size:64px;margin-bottom:12px}
+.cert .ttl{font-size:24px;font-weight:900;color:var(--terracotta);margin-bottom:8px;letter-spacing:.05em}
+.cert .name{font-size:32px;font-weight:900;color:var(--forest);margin:16px 0;font-family:'Zen Maru Gothic',serif}
+.cert .body{font-size:18px;line-height:1.9;color:var(--ink)}
+.cert .seal{
+  width:72px;height:72px;border-radius:50%;
+  background:var(--terracotta);color:white;
+  display:flex;align-items:center;justify-content:center;
+  margin:18px auto 0;font-weight:900;
+  transform:rotate(-12deg);
+  font-size:14px;text-align:center;line-height:1.2;
+}
+.encour{
+  text-align:center;
+  font-size:22px;
+  color:var(--forest);
+  font-weight:700;
+  margin-top:20px;
+  line-height:1.7;
+}
+.steps-dots{
+  display:flex;gap:8px;justify-content:center;margin:16px 0 0;
+}
+.steps-dots span{
+  width:12px;height:12px;border-radius:50%;background:var(--cream-deep);
+}
+.steps-dots span.on{background:var(--terracotta)}
+.tiny{font-size:14px;color:var(--ink-soft);text-align:center;margin-top:24px}
+.hidden{display:none}
+.icon-list{display:grid;gap:12px;margin:16px 0}
+.icon-list .item{
+  display:flex;gap:14px;align-items:flex-start;
+  background:white;padding:14px 16px;border-radius:14px;
+  border:1px solid var(--cream-deep);
+}
+.icon-list .item .em{font-size:32px;flex:0 0 auto;line-height:1}
+.icon-list .item .tx{font-size:18px;line-height:1.7}
+.icon-list .item .tx strong{color:var(--terracotta)}
+.tablet{
+  background:var(--cream);
+  padding:18px;border-radius:16px;margin:16px 0;
+}
+.tablet table{width:100%;border-collapse:collapse;font-size:17px}
+.tablet th,.tablet td{padding:12px 10px;text-align:left;border-bottom:1px solid #e8ddd2}
+.tablet th{color:var(--forest);font-weight:700}
+.tablet tr:last-child td{border-bottom:none}
+.warmline{
+  text-align:center;font-size:17px;color:var(--ink-soft);
+  margin-top:24px;padding-top:24px;border-top:1px dashed var(--cream-deep);
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .app{padding:16px 14px 60px}
+  .screen{padding:28px 20px;border-radius:22px}
+  h1{font-size:26px}
+  h2{font-size:22px}
+  .lead{font-size:19px}
+  .btn{font-size:18px;padding:16px 28px;width:100%;text-align:center}
+  .row{flex-direction:column-reverse}
+  .q-text{font-size:21px}
+  .choice{font-size:17px;padding:16px 18px}
+  .icon-circle{width:80px;height:80px;font-size:46px}
+  .story-illust{font-size:64px}
+  .map-card{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand">nomama｜やさしいIT教室</div>
+  <div class="progress-bar-wrap"><div class="progress-bar" id="globalProgress"></div></div>
+  <div id="root"></div>
+  <div class="tiny" id="tiny"></div>
+</div>
+
+<script>
+/* ============ CONTENT DATA ============ */
+
+const MODULES = [
+  {
+    id:'m1',
+    icon:'🌱',
+    title:'Claudeってなあに？',
+    sub:'まずはお友達紹介から',
+    stories:[
+      { em:'🤖', h:'AIってなあに？',
+        body:'「AI（エーアイ）」とは、わたしたちの代わりに<br><strong>考えてくれて、文章を書いてくれて、調べてくれる</strong><br>すごく賢いお手伝いさんのことです。<br><br>むずかしい仕組みは知らなくて大丈夫。<br>「とても賢い、おしゃべりできる相棒」とおぼえてください☺︎' },
+      { em:'🌿', h:'Claudeはやさしい相棒',
+        body:'Claude（クロード）は、海外の<strong>Anthropic（アンソロピック）</strong>という会社が作ったAIです。<br><br>とくに「<strong>やさしさ</strong>」と「<strong>安全</strong>」を大切に育てられた子で、<br>日本語もとってもじょうず。<br>こちらがゆっくり書いても、ちゃんと汲み取って答えてくれます♡' },
+      { em:'👯‍♀️', h:'ChatGPTとどうちがうの？',
+        body:'よく似たAIに「ChatGPT」があります。<br>例えるなら、両方とも「なんでもできる料理人」さん。<br><br>ただし得意なものが少しちがいます。',
+        list:[
+          '<strong>Claud</strong>eは「長い書類を読むのが得意」「ていねいな日本語が上手」',
+          '<strong>ChatGPT</strong>は「絵を描くのが得意」「声で会話できる」'
+        ],
+        note:'迷ったら、文章まわりはClaude、絵や音声まわりはChatGPT、で大丈夫です。'
+      },
+      { em:'✨', h:'Claudeにできること',
+        body:'こんなお手伝いが大得意です。',
+        list:[
+          'メールや文章を書く・なおす・短くまとめる',
+          '長いPDFを読んで、要点だけ教えてくれる',
+          '写真の中身を読み取って説明してくれる',
+          'インターネットで最新情報を調べてくれる'
+        ],
+        note:'「むずかしいから無理」とは絶対に言いません。一緒に考えてくれる相棒です。'
+      }
+    ],
+    quiz:[
+      { q:'Claudeはどんなことが特に得意でしょう？',
+        opts:['文章を書いたり、長い書類をまとめてくれる','写真を新しく描き起こしてくれる','電話を代わりにかけてくれる','お料理を作ってくれる'],
+        a:0, hint:'Claudeは「言葉」が大得意。', why:'Claudeは文章を書く・読む・まとめるのが特に得意です。' },
+      { q:'Claudeが特に上手な言語はどれ？',
+        opts:['英語だけ','中国語だけ','日本語もとても上手','言葉は扱えない'],
+        a:2, hint:'日本人がそのまま使ってもOK。', why:'Claudeは自然でていねいな日本語を書くのがとても上手です。' },
+      { q:'Claudeが少し苦手で、ChatGPTが得意なことは？',
+        opts:['新しく絵を描くこと','文章をまとめること','PDFを読むこと','日本語で答えること'],
+        a:0, hint:'画像を「読む」のは両方できるけど…。', why:'2026年5月時点で、絵をゼロから描くのはChatGPTのほうが得意です。' },
+      { q:'Claudeを作ったのはどんな会社？',
+        opts:['日本の出版社','Anthropic（アンソロピック）','GoogleやAppleと同じ会社','個人のおじいさん'],
+        a:1, hint:'カタカナの会社名でした。', why:'Claudeはアメリカの「Anthropic」という会社が作っています。' },
+      { q:'「この20ページのPDF、要点を教えて」とお願いしたら？',
+        opts:['長すぎて読めません、と断られる','写真にして送り返す','ちゃんと読んで、ポイントを教えてくれる','電話してくる'],
+        a:2, hint:'長文を読むのが得意でしたね。', why:'Claudeは長い書類の要約がとくに得意。安心してお願いできます。' }
+    ]
+  },
+  {
+    id:'m2',
+    icon:'📱',
+    title:'はじめてのおうちセットアップ',
+    sub:'迷わず始める3つの入口',
+    stories:[
+      { em:'🚪', h:'Claudeを使う3つの入口',
+        body:'Claudeに会う方法は<strong>3つ</strong>あります。',
+        list:[
+          '<strong>ブラウザ</strong>（ChromeやSafari）からひらく ← おすすめ',
+          'パソコンに入れる<strong>専用アプリ</strong>',
+          'スマホの<strong>アプリ</strong>'
+        ],
+        note:'はじめは「ブラウザ」が一番かんたん。何もダウンロードしなくて大丈夫。'
+      },
+      { em:'🌐', h:'ブラウザで始める手順',
+        body:'やることは3つだけ。',
+        list:[
+          'ChromeかSafariを開く',
+          'アドレスバーに <strong>claude.ai</strong> と入れる',
+          '画面の<strong>「サインアップ」</strong>を押す'
+        ],
+        note:'「サインアップ」とは、はじめての登録のこと。次の画面で進めていきます。'
+      },
+      { em:'✉️', h:'アカウントを作るときに使うもの',
+        body:'用意するのはこれだけ。',
+        list:[
+          'メールアドレス（ふだん使っているもの）',
+          'パスワード（自分で決める）',
+          'お名前と生年月日',
+          '電話番号（SMSで確認のため）'
+        ],
+        note:'GoogleやAppleのアカウントを持っていれば、ボタン1つで登録もできて、もっとかんたんです。'
+      },
+      { em:'📲', h:'スマホでも使うには',
+        body:'外出先でもサッと使えるように、スマホにも入れておくと便利。',
+        list:[
+          'iPhone：App Store',
+          'Android：Google Play',
+          'どちらも「Claude」と検索',
+          '<strong>Claude by Anthropic</strong> を入れる'
+        ],
+        note:'同じメールアドレスでログインすれば、パソコンとスマホ、どちらでも続きから使えます。'
+      }
+    ],
+    quiz:[
+      { q:'Claudeを使う入口は全部でいくつあるでしょう？',
+        opts:['1つ','2つ','3つ','5つ'],
+        a:2, hint:'ブラウザ／パソコンアプリ／スマホアプリ。', why:'ブラウザ・パソコンアプリ・スマホアプリの3つが入口です。' },
+      { q:'ブラウザで使うとき、アドレスバーに入れる文字は？',
+        opts:['claude.ai','google.com','自分の名前','パスワードだけ'],
+        a:0, hint:'クロード・ドット・エーアイ。', why:'アドレスバーに「claude.ai」と入れるとClaudeのページが開きます。' },
+      { q:'登録のときに用意するものはどれ？',
+        opts:['クレジットカードだけ','メールアドレスと電話番号','パスポート','印鑑'],
+        a:1, hint:'最初は無料で始められます。', why:'最低限、メールアドレスと電話番号があれば登録できます。' },
+      { q:'外出先や移動中にサッと使いたいときに便利なのは？',
+        opts:['パソコンのアプリ','スマホのアプリ','テレビ','手帳'],
+        a:1, hint:'カバンの中にあるあれ。', why:'スマホアプリなら、移動中や外出先でも気軽に使えます。' },
+      { q:'メールで届く「Verify email address」というボタン、どうする？',
+        opts:['消す','印刷する','押して、メールが本人のものか確認する','返信する'],
+        a:2, hint:'「Verify」は確認の意味。', why:'メール内の「Verify email address」ボタンを押すと、登録が次に進みます。' }
+    ]
+  },
+  {
+    id:'m3',
+    icon:'💰',
+    title:'無料と有料、どっちにする？',
+    sub:'お財布にやさしい選び方',
+    stories:[
+      { em:'🎫', h:'3つのコースがあります',
+        body:'値段と使える量で、3つのコースに分かれています。',
+        tablet:[
+          ['コース','月額','こんな人に'],
+          ['Free（無料）','0円','まずは試したい人'],
+          ['Pro','約3,000円','毎日のお仕事で使う人'],
+          ['Max','15,000円〜30,000円','たくさん使うプロ向け']
+        ],
+        note:'迷ったらまず無料。物足りなくなったらProに上げる、これで大丈夫です。'
+      },
+      { em:'🆓', h:'無料コースでできること',
+        body:'無料でも、意外とたくさんできます。',
+        list:[
+          '主役のAI「Sonnet（ソネット）」が使える',
+          'PDFや写真を読ませることもできる',
+          'インターネット検索もできる',
+          'お気に入りフォルダ（プロジェクト）も使える'
+        ],
+        note:'ただし、1日に送れるメッセージの数に上限があり、いちばん賢い「Opus」は使えません。'
+      },
+      { em:'⭐', h:'Proコース（月3,000円）の良いところ',
+        body:'お仕事で毎日使うなら、Proに上げると世界が変わります。',
+        list:[
+          '使える量が無料の<strong>約5倍</strong>',
+          '一番賢い <strong>Opus 4.7</strong> が使える',
+          '自動でお手伝いしてくれる <strong>Cowork</strong> が使える',
+          '混んでいる時間でも、優先的につながる'
+        ],
+        note:'スターバックスのコーヒー10杯ぶんで、毎日の作業がぐっと楽になります。'
+      },
+      { em:'🎯', h:'あなたはどれが合う？',
+        body:'タイプ別の目安です。',
+        list:[
+          '週に2〜3回、軽く調べものに使う → <strong>無料</strong>',
+          '毎日メールやレポート作成で使う → <strong>Pro</strong>',
+          '一日中フル活用、ファイルの自動整理もしたい → <strong>Max</strong>'
+        ],
+        note:'最初から有料にする必要はゼロ。無料で慣れてからでも遅くないです。'
+      }
+    ],
+    quiz:[
+      { q:'はじめてClaudeを使う人が、まず選ぶといいコースは？',
+        opts:['Free（無料）','Pro','Max 5x','Max 20x'],
+        a:0, hint:'試すのにお金は要りません。', why:'まずは無料で十分。物足りなくなったら有料へ。' },
+      { q:'Proコースの月額はおよそいくら？',
+        opts:['月100円','月3,000円','月10,000円','月50,000円'],
+        a:1, hint:'コーヒー10杯くらい。', why:'Proは月額およそ3,000円（約$20）です。' },
+      { q:'無料コースで「使えない」ものはどれ？',
+        opts:['PDFを読ませる','写真を見せる','ネット検索','いちばん賢いOpus 4.7'],
+        a:3, hint:'一番上のモデルだけ別格。', why:'一番賢いOpusは、有料プラン（Pro以上）でだけ使えます。' },
+      { q:'自動お手伝い機能の「Cowork」を使うために必要なのは？',
+        opts:['無料でも使える','Pro以上','Max 20xだけ','別料金で追加'],
+        a:1, hint:'有料プランのご褒美。', why:'CoworkはPro以上のプランで使えるおすすめ機能です。' },
+      { q:'毎日お仕事で使う人におすすめのコースは？',
+        opts:['Free','Pro','Max 20xのみ','使わない'],
+        a:1, hint:'コスパが一番いいコース。', why:'毎日使うならProが安心。使う量も5倍、賢さも上がります。' }
+    ]
+  },
+  {
+    id:'m4',
+    icon:'👥',
+    title:'3人のスタッフから選ぼう',
+    sub:'用途に合わせて使い分け',
+    stories:[
+      { em:'🏨', h:'Claudeには3人のスタッフがいる',
+        body:'Claudeは1人ではなく、<strong>3人のスタッフ</strong>がいるお店だと思ってください。',
+        list:[
+          '<strong>Opus（オーパス）</strong>：一番賢いベテラン。難しい仕事も任せられる',
+          '<strong>Sonnet（ソネット）</strong>：バランスの良い主役。毎日のお仕事にぴったり',
+          '<strong>Haiku（ハイク）</strong>：身軽で動きが速い若手。簡単なお願いをサッと'
+        ],
+        note:'例えると「料理長・副料理長・スピード担当」のチーム。場面によって呼び分けます。'
+      },
+      { em:'⚖️', h:'ふだんはSonnetでOK',
+        body:'迷ったら、まず<strong>Sonnet</strong>。<br>毎日のメール作成、文章のまとめ、調べもの、そのほとんどはSonnetで足ります。<br><br>「もう少し賢く答えてほしいな」と思ったときだけ、Opusに切り替えればOK。',
+        note:'最初からOpusを使う必要はありません。Sonnetでまず試してみる、が王道です。'
+      },
+      { em:'🔄', h:'スタッフの切り替え方',
+        body:'切り替えは、たったの2ステップ。',
+        list:[
+          '入力ボックスの上に、いま選ばれているスタッフの名前が出ている',
+          'その名前を押して、リストから使いたいスタッフを選ぶ'
+        ],
+        note:'いつでも何度でも切り替えられます。'
+      },
+      { em:'🧠', h:'「アダプティブ思考」のスイッチ',
+        body:'モデル選びのところに、「アダプティブ思考」というスイッチがあります。<br>これをオンにすると、Claudeが時間をかけてじっくり考えてくれます。',
+        list:[
+          '簡単な質問 → スイッチは<strong>オフでOK</strong>',
+          '大事な判断や、ややこしい計算 → スイッチを<strong>オンに</strong>'
+        ],
+        note:'オンにするとお返事までに少し時間がかかりますが、その分しっかり考えてくれます。'
+      }
+    ],
+    quiz:[
+      { q:'一番賢いスタッフ（モデル）の名前は？',
+        opts:['Opus（オーパス）','Sonnet（ソネット）','Haiku（ハイク）','Café（カフェ）'],
+        a:0, hint:'ベテランの一番上。', why:'最上位モデルはOpus。難しい仕事は彼に任せましょう。' },
+      { q:'毎日のお仕事にちょうどよい「主役」のスタッフは？',
+        opts:['Opus','Sonnet','Haiku','みんな同じ'],
+        a:1, hint:'バランス型の真ん中。', why:'Sonnetが主役モデル。日常の95%はこれで足ります。' },
+      { q:'最初に選ぶといいスタッフは？',
+        opts:['Opus','Sonnet','Haiku','選ばない'],
+        a:1, hint:'迷ったら真ん中。', why:'最初はSonnetが安心。物足りなければOpusに切り替えればOK。' },
+      { q:'大事な判断のとき、賢さアップのためにオンにするスイッチは？',
+        opts:['アダプティブ思考','お休みモード','検索モード','夜モード'],
+        a:0, hint:'「思考」とつく名前。', why:'アダプティブ思考をオンにすると、じっくり考えてくれます。' },
+      { q:'スタッフを切り替える方法は？',
+        opts:['アプリを再起動する','入力ボックスの上のモデル名を押してリストから選ぶ','電話で連絡する','お金を払う'],
+        a:1, hint:'画面の上の方をよく見てください。', why:'入力ボックスの上にあるモデル名を押すと、切り替えメニューが出ます。' }
+    ]
+  },
+  {
+    id:'m5',
+    icon:'🧰',
+    title:'便利な道具箱の使い方',
+    sub:'毎日が楽になる小ワザ集',
+    stories:[
+      { em:'🗂️', h:'画面の左がわが「道具箱」',
+        body:'Claudeの画面、左がわには便利な道具がならんでいます。',
+        list:[
+          '<strong>新しいおしゃべりを始める</strong>',
+          '<strong>過去のおしゃべりを探す</strong>',
+          '<strong>プロジェクト</strong>（お気に入りフォルダ）',
+          '<strong>カスタマイズ</strong>（自分好みの設定）'
+        ],
+        note:'まずは「新しいおしゃべり」と「過去のおしゃべりを探す」が使えれば十分です。'
+      },
+      { em:'📁', h:'プロジェクト＝お気に入りフォルダ',
+        body:'<strong>プロジェクト</strong>は、関係する書類や設定をひとまとめにする「お気に入りフォルダ」のようなもの。<br><br>たとえば自社サービスの説明資料を一度入れておけば、<br>毎回イチから説明し直さなくても「これに合わせてメール書いて」だけで通じます。',
+        list:[
+          '左の「プロジェクト」を押す',
+          '「新規プロジェクト」を押す',
+          '名前と説明をつける',
+          '資料をドラッグして入れる'
+        ],
+        note:'よく扱うテーマ（クライアント別など）ごとに作っておくと、毎日が劇的に楽になります。'
+      },
+      { em:'🗣️', h:'「スタイル」で話し方を変える',
+        body:'返事の<strong>話し方</strong>を切り替えられる機能があります。',
+        list:[
+          '<strong>標準</strong>：いつも通り',
+          '<strong>ていねい</strong>：とても丁寧な敬語（お客様向けに◎）',
+          '<strong>簡潔</strong>：要点だけサクッと',
+          '<strong>学習</strong>：先生のようにくわしく解説'
+        ],
+        note:'お客様メールは「ていねい」、自分用メモは「簡潔」、と使い分けるのがおすすめ。'
+      },
+      { em:'➕', h:'「+ボタン」からできる便利なこと',
+        body:'入力ボックスの<strong>左にある「+」</strong>を押すと、いろいろな機能が出てきます。',
+        list:[
+          '写真やPDFを添付',
+          '画面をそのまま見せる（スクリーンショット）',
+          '<strong>ウェブ検索</strong>で最新情報をつかむ',
+          '<strong>リサーチ</strong>で深く調べてもらう',
+          'Google Driveなど外部サービスと連携'
+        ],
+        note:'「あ、これも見せたいな」と思ったら、まず「+」ボタンを押してみてください。'
+      },
+      { em:'🤝', h:'Cowork：あなたの代わりに作業してくれる',
+        body:'<strong>Cowork（コワーク）</strong>は、Claudeがあなたの代わりにパソコンの作業をしてくれる機能。<br><br>たとえば「ダウンロードフォルダの中身を、種類と日付で整理して」とお願いするだけで、自動で整理してくれます。',
+        note:'パソコン版のアプリで、Pro以上のコースで使えます。最初の感動が一番大きい機能です。'
+      }
+    ],
+    quiz:[
+      { q:'「プロジェクト」とは、ひとことで言うと？',
+        opts:['お気に入りフォルダのようなもの','検索エンジン','ゲーム','メールソフト'],
+        a:0, hint:'資料をひとまとめにする場所。', why:'関係する資料・設定をまとめる「お気に入りフォルダ」のような機能です。' },
+      { q:'お客様向けのていねいなメールを書いてほしいとき、選ぶスタイルは？',
+        opts:['標準','簡潔','ていねい','学習'],
+        a:2, hint:'敬語強めのスタイル。', why:'スタイル「ていねい」を選べば、お客様向けの文面も安心です。' },
+      { q:'PDFを送って中身を相談したいとき、押すボタンはどこ？',
+        opts:['右下の閉じるボタン','入力ボックス左の「+」ボタン','戻るボタン','パスワード欄'],
+        a:1, hint:'写真添付と同じ場所。', why:'「+」ボタンから、ファイル添付やウェブ検索ができます。' },
+      { q:'「Cowork」はどんな機能？',
+        opts:['お買い物機能','Claudeが代わりに作業してくれる','計算機','アラーム'],
+        a:1, hint:'「コ・ワーク（一緒に働く）」。', why:'Coworkは、Claudeが代わりにパソコン作業をしてくれる機能です。' },
+      { q:'Coworkを使うのに必要な条件はどれ？',
+        opts:['無料でOK','スマホアプリだけ','Pro以上＋パソコン用アプリ','テレビが必要'],
+        a:2, hint:'有料プラン＋パソコン版。', why:'CoworkはPro以上のプランで、パソコン用アプリから使えます。' }
+    ]
+  }
+];
+
+const FINAL_TEST = [
+  { q:'Claudeを作っている会社はどこ？',
+    opts:['Anthropic（アンソロピック）','Google','Apple','Microsoft'], a:0,
+    why:'ClaudeはAnthropicという会社が作っています。' },
+  { q:'Claudeがとくに得意な言語は？',
+    opts:['英語だけ','日本語もとても上手','中国語だけ','言葉は扱えない'], a:1,
+    why:'Claudeは自然でていねいな日本語が大の得意です。' },
+  { q:'ChatGPTのほうが得意なことは？',
+    opts:['長文を読むこと','日本語の文章を書くこと','新しく絵を描くこと','PDFを要約すること'], a:2,
+    why:'絵をゼロから描く力はChatGPTのほうが今のところ上です。' },
+  { q:'Claudeをブラウザで使うとき、アドレスバーに入れるのは？',
+    opts:['claude.ai','google.com','anthropic.jp','自分の名前'], a:0,
+    why:'claude.ai と入れればClaudeのページが開きます。' },
+  { q:'スマホでアプリを入れるとき、検索するキーワードは？',
+    opts:['ChatGPT','Claude','Bard','Siri'], a:1,
+    why:'「Claude by Anthropic」を入れます。' },
+  { q:'はじめてClaudeを使う人に最初におすすめのコースは？',
+    opts:['Free（無料）','Pro','Max 5x','Max 20x'], a:0,
+    why:'まずは無料で十分。慣れてからProに上げればOKです。' },
+  { q:'Proコースの月額はおよそいくら？',
+    opts:['月100円','月3,000円','月10,000円','月50,000円'], a:1,
+    why:'Proは月額3,000円ほど。コーヒー10杯ぶんです。' },
+  { q:'無料で「使えない」のはどれ？',
+    opts:['PDFを読ませる','写真を見せる','ネット検索','一番賢いOpus 4.7'], a:3,
+    why:'一番賢いOpusはPro以上で使えます。' },
+  { q:'一番賢いモデル（スタッフ）の名前は？',
+    opts:['Opus','Sonnet','Haiku','Café'], a:0,
+    why:'最上位はOpus。難しい仕事はOpusに任せましょう。' },
+  { q:'毎日の仕事にちょうど良い、主役のモデルは？',
+    opts:['Opus','Sonnet','Haiku','どれでも同じ'], a:1,
+    why:'バランス型の主役はSonnet。日常使いはこれで十分。' },
+  { q:'迷ったらまず選ぶといいモデルは？',
+    opts:['Opus','Sonnet','Haiku','どれも選ばない'], a:1,
+    why:'まずはSonnetで十分。物足りなければOpusに上げます。' },
+  { q:'大事な判断のとき、賢さを上げるためにオンにするスイッチは？',
+    opts:['アダプティブ思考','お休みモード','検索モード','夜モード'], a:0,
+    why:'アダプティブ思考をオンにすると、じっくり考えてくれます。' },
+  { q:'関係する資料をひとまとめにできる機能を何という？',
+    opts:['プロジェクト','コード','スタイル','チャット'], a:0,
+    why:'プロジェクトは「お気に入りフォルダ」のような便利機能です。' },
+  { q:'お客様向けのていねいなメールを書くときに選ぶスタイルは？',
+    opts:['標準','簡潔','ていねい','学習'], a:2,
+    why:'スタイル「ていねい」で、より丁寧な敬語にしてくれます。' },
+  { q:'Claudeがパソコンの作業を代わりにしてくれる機能の名前は？',
+    opts:['Cowork','検索','プロジェクト','スタイル'], a:0,
+    why:'Cowork（コワーク）は、自動でパソコン作業を進めてくれる機能です。' }
+];
+
+const PRAISES_OK = [
+  'そのとおり！すばらしいです✨',
+  '大正解です♡',
+  '完璧です🌸',
+  'お見事です！',
+  'バッチリ☺︎'
+];
+const ENCOUR_NO = [
+  'もう一度見てみよう🌿',
+  'おしい！ヒントを見てみてください',
+  '大丈夫、ゆっくり読み直せばわかります',
+  'すぐ覚えられますよ☺︎'
+];
+
+/* ============ STATE ============ */
+const STATE_KEY = 'nomama_claude_curriculum_v1';
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(STATE_KEY)) || {} }catch(e){ return {} }
+}
+function saveState(s){ localStorage.setItem(STATE_KEY, JSON.stringify(s)) }
+let state = loadState();
+state.done = state.done || {};
+state.bestFinal = state.bestFinal || 0;
+
+/* ============ ROUTER ============ */
+const root = document.getElementById('root');
+const tiny = document.getElementById('tiny');
+const progressBar = document.getElementById('globalProgress');
+
+function setProgress(percent){
+  progressBar.style.width = Math.min(100, Math.max(0, percent)) + '%';
+}
+function updateGlobalProgress(){
+  const total = MODULES.length + 1; // 5 modules + final test
+  const done = MODULES.filter(m=>state.done[m.id]).length + (state.bestFinal>=90?1:0);
+  setProgress(done/total*100);
+}
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+
+function go(view, args){
+  window.scrollTo({top:0,behavior:'smooth'});
+  views[view](args||{});
+  updateGlobalProgress();
+}
+
+const views = {
+  welcome(){
+    root.innerHTML = `
+      <div class="screen" style="text-align:center">
+        <div class="icon-circle">🌷</div>
+        <h1>Claudeマスター講座</h1>
+        <p class="lead">むずかしいことは、いっさいなし。<br>クイズで楽しく、ゆっくり覚えていきましょう。<br>すべて終えるころには、あなたもClaudeの達人です♡</p>
+        <div class="steps-dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+        <div class="row"><button class="btn" onclick="go('map')">はじめる</button></div>
+        <div class="warmline">所要時間：全部で30〜45分くらい。<br>1日5分ずつでも、自分のペースで大丈夫です☺︎</div>
+      </div>
+    `;
+    tiny.textContent = '';
+  },
+
+  map(){
+    const cards = MODULES.map((m, i)=>{
+      const done = state.done[m.id];
+      return `
+        <button class="map-card ${done?'done':''}" onclick="go('module', {idx:${i}})">
+          <div class="num">${done?'✓':i+1}</div>
+          <div class="body">
+            <div class="title">${m.icon} ${m.title}</div>
+            <div class="meta">${m.sub}　・ 約5〜8分</div>
+          </div>
+          ${done?'<div class="check">★</div>':''}
+        </button>`;
+    }).join('');
+    const allDone = MODULES.every(m=>state.done[m.id]);
+    const finalCard = `
+      <button class="map-card ${allDone?'':'locked'}" ${allDone?`onclick="go('finalIntro')"`:''}>
+        <div class="num">🏆</div>
+        <div class="body">
+          <div class="title">最終テスト ${state.bestFinal>=90?'（合格済）':''}</div>
+          <div class="meta">15問・90点以上で認定証${allDone?'':' ・ 5つの島をクリアすると挑戦できます'}</div>
+        </div>
+        ${state.bestFinal>=90?'<div class="check">★</div>':''}
+      </button>`;
+    root.innerHTML = `
+      <div class="screen">
+        <h2 style="text-align:center">🗺 まなびの地図</h2>
+        <p class="lead" style="text-align:center">5つの島をめぐって、最後に修了テストへ。<br>どこからでも始められます。</p>
+        <div class="map-grid">
+          ${cards}
+          ${finalCard}
+        </div>
+        <div class="warmline">気がついたら、Claudeのことなんでもわかるようになっていますよ☺︎</div>
+      </div>`;
+    tiny.textContent = `クリア状況：${MODULES.filter(m=>state.done[m.id]).length}／${MODULES.length}島`;
+  },
+
+  module({idx, slide=0}){
+    const m = MODULES[idx];
+    const s = m.stories[slide];
+    const last = slide === m.stories.length-1;
+    const listHTML = s.list ? `<ul>${s.list.map(li=>`<li>${li}</li>`).join('')}</ul>`:'';
+    const noteHTML = s.note ? `<div class="callout">${s.note}</div>`:'';
+    const tabletHTML = s.tablet ? `
+      <div class="tablet">
+        <table><tr>${s.tablet[0].map(c=>`<th>${c}</th>`).join('')}</tr>
+        ${s.tablet.slice(1).map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}
+        </table>
+      </div>`:'';
+    const dots = m.stories.map((_,i)=>`<span class="${i<=slide?'on':''}"></span>`).join('');
+    root.innerHTML = `
+      <div class="screen">
+        <div class="q-num">${m.icon} ${m.title}　・ お話 ${slide+1}/${m.stories.length}</div>
+        <div class="story-illust">${s.em}</div>
+        <h2 style="text-align:center">${s.h}</h2>
+        <div class="story-body">
+          <p style="font-size:20px;line-height:2;margin-bottom:0">${s.body}</p>
+          ${listHTML}
+          ${tabletHTML}
+        </div>
+        ${noteHTML}
+        <div class="steps-dots">${dots}</div>
+        <div class="row between">
+          <button class="btn ghost" onclick="go('map')">← 地図にもどる</button>
+          ${last
+            ? `<button class="btn forest" onclick="go('quiz',{idx:${idx},qi:0,correct:0})">クイズに進む →</button>`
+            : `<button class="btn" onclick="go('module',{idx:${idx},slide:${slide+1}})">つぎへ →</button>`}
+        </div>
+      </div>`;
+    tiny.textContent = `${m.title}：お話 ${slide+1} / ${m.stories.length}`;
+  },
+
+  quiz({idx, qi, correct, picked=null, shown=false}){
+    const m = MODULES[idx];
+    const item = m.quiz[qi];
+    const total = m.quiz.length;
+    const choices = item.opts.map((opt, i)=>{
+      let cls = 'choice';
+      if(shown){
+        cls += ' disabled';
+        if(i===item.a) cls += ' correct';
+        if(picked===i && picked!==item.a) cls += ' wrong';
+      }
+      const labelChar = ['A','B','C','D'][i];
+      const handler = shown ? '' : `onclick="answerQuiz(${idx},${qi},${correct},${i})"`;
+      return `<button class="${cls}" ${handler}><span class="label">${labelChar}</span><span>${opt}</span></button>`;
+    }).join('');
+    let feedbackHTML = '';
+    let nextBtn = '';
+    if(shown){
+      const ok = picked===item.a;
+      feedbackHTML = `
+        <div class="feedback ${ok?'ok':'no'} show">
+          <div class="head">${ok ? rand(PRAISES_OK) : rand(ENCOUR_NO)}</div>
+          <div class="body">${item.why}</div>
+        </div>`;
+      const newCorrect = correct + (ok?1:0);
+      if(qi+1 < total){
+        nextBtn = `<button class="btn" onclick="go('quiz',{idx:${idx},qi:${qi+1},correct:${newCorrect}})">つぎの問題へ →</button>`;
+      } else {
+        nextBtn = `<button class="btn forest" onclick="go('moduleEnd',{idx:${idx},correct:${newCorrect},total:${total}})">けっか発表 →</button>`;
+      }
+    } else {
+      feedbackHTML = `<div class="callout">💡 ヒント：${item.hint}</div>`;
+    }
+    root.innerHTML = `
+      <div class="screen">
+        <div class="q-num">${m.icon} クイズ ${qi+1} / ${total}</div>
+        <div class="q-text">${item.q}</div>
+        <div class="choices">${choices}</div>
+        ${feedbackHTML}
+        <div class="row between">
+          <button class="btn ghost" onclick="go('map')">中断して地図へ</button>
+          ${nextBtn}
+        </div>
+      </div>`;
+    tiny.textContent = `${m.title}：クイズ ${qi+1}/${total}　いまの正解数 ${correct}`;
+  },
+
+  moduleEnd({idx, correct, total}){
+    const m = MODULES[idx];
+    const pct = Math.round(correct/total*100);
+    state.done[m.id] = { correct, total, pct, when:Date.now() };
+    saveState(state);
+    const message = pct===100 ? '満点です！ほんとうにすごい✨' :
+                    pct>=80 ? 'すばらしい正解率です🌸' :
+                    pct>=60 ? 'よく頑張りました☺︎もう一度復習するとさらに自信がつきます' :
+                              'ここまで読み進めただけで立派です。お話パートを見直して、もう一度挑戦してみてくださいね';
+    const next = idx < MODULES.length-1
+      ? `<button class="btn forest" onclick="go('module',{idx:${idx+1}})">つぎの島へ →</button>`
+      : `<button class="btn forest" onclick="go('map')">地図にもどる →</button>`;
+    root.innerHTML = `
+      <div class="screen" style="text-align:center">
+        <div class="story-illust">🎉</div>
+        <h1>${m.icon} ${m.title}<br>クリアしました！</h1>
+        <div class="score-circle" style="background:conic-gradient(var(--success) ${pct*3.6}deg, var(--cream-deep) 0deg)">
+          <span class="val">${correct}<small>/${total}</small></span>
+        </div>
+        <p class="lead">${message}</p>
+        <div class="row">
+          <button class="btn sub" onclick="go('module',{idx:${idx},slide:0})">もう一度お話を読む</button>
+          <button class="btn sub" onclick="go('quiz',{idx:${idx},qi:0,correct:0})">クイズをやり直す</button>
+          ${next}
+        </div>
+        <div class="warmline">あなたのペースで進めて大丈夫。ここまで来たこと自体が、もう前進です☺︎</div>
+      </div>`;
+    tiny.textContent = `${m.title}：クリア！　${correct}/${total} 正解`;
+  },
+
+  finalIntro(){
+    root.innerHTML = `
+      <div class="screen" style="text-align:center">
+        <div class="story-illust">🏆</div>
+        <h1>最終テストへようこそ</h1>
+        <p class="lead">全15問。<br>13問以上（90点以上）で<strong>認定証</strong>がもらえます。<br><br>もし足りなくても大丈夫。何度でも挑戦できます☺︎</p>
+        <div class="callout">直前のお話をかるく読み返してから挑戦するのがおすすめです。<br>地図から各島の<strong>「お話」</strong>に戻れます。</div>
+        <div class="row">
+          <button class="btn ghost" onclick="go('map')">← 地図にもどる</button>
+          <button class="btn forest" onclick="startFinal()">テストを始める →</button>
+        </div>
+      </div>`;
+    tiny.textContent = state.bestFinal>0 ? `最高得点：${state.bestFinal}点` : '';
+  },
+
+  finalQuiz({order, qi, correct, picked=null, shown=false}){
+    const realIdx = order[qi];
+    const item = FINAL_TEST[realIdx];
+    const total = order.length;
+    const choices = item.opts.map((opt, i)=>{
+      let cls = 'choice';
+      if(shown){
+        cls += ' disabled';
+        if(i===item.a) cls += ' correct';
+        if(picked===i && picked!==item.a) cls += ' wrong';
+      }
+      const labelChar = ['A','B','C','D'][i];
+      const handler = shown ? '' : `onclick="answerFinal('${order.join(',')}',${qi},${correct},${i})"`;
+      return `<button class="${cls}" ${handler}><span class="label">${labelChar}</span><span>${opt}</span></button>`;
+    }).join('');
+    let feedbackHTML = '';
+    let nextBtn = '';
+    if(shown){
+      const ok = picked===item.a;
+      feedbackHTML = `
+        <div class="feedback ${ok?'ok':'no'} show">
+          <div class="head">${ok ? rand(PRAISES_OK) : rand(ENCOUR_NO)}</div>
+          <div class="body">${item.why}</div>
+        </div>`;
+      const newCorrect = correct + (ok?1:0);
+      if(qi+1 < total){
+        nextBtn = `<button class="btn" onclick="go('finalQuiz',{order:[${order.join(',')}],qi:${qi+1},correct:${newCorrect}})">つぎの問題へ →</button>`;
+      } else {
+        nextBtn = `<button class="btn forest" onclick="go('finalResult',{correct:${newCorrect},total:${total}})">けっか発表 →</button>`;
+      }
+    }
+    root.innerHTML = `
+      <div class="screen">
+        <div class="q-num">🏆 最終テスト ${qi+1} / ${total}</div>
+        <div class="q-text">${item.q}</div>
+        <div class="choices">${choices}</div>
+        ${feedbackHTML}
+        ${shown?`<div class="row between"><button class="btn ghost" onclick="go('map')">中断して地図へ</button>${nextBtn}</div>`:`<div class="row between"><button class="btn ghost" onclick="go('map')">中断して地図へ</button><span></span></div>`}
+      </div>`;
+    tiny.textContent = `最終テスト：${qi+1}/${total}　現在の正解数 ${correct}`;
+  },
+
+  finalResult({correct, total}){
+    const pct = Math.round(correct/total*100);
+    if(pct > state.bestFinal){ state.bestFinal = pct; saveState(state); }
+    const passed = pct >= 90;
+    let body = '';
+    if(passed){
+      body = `
+        <div class="cert">
+          <div class="crest">🏅</div>
+          <div class="ttl">Claudeマスター認定証</div>
+          <div class="name">あなたへ</div>
+          <div class="body">
+            上記の方は<br>Claudeの使い方の基本を学び、<br>最終テストで <strong>${pct}点</strong> を取得し、<br>立派に修了したことをここに認定します。<br><br>これからは安心してClaudeを<br>あなたの相棒として迎えてください☺︎
+          </div>
+          <div class="seal">nomama<br>認定</div>
+        </div>
+        <p class="encour">おめでとうございます！<br>あなたはもう、Claudeの達人です✨</p>`;
+    } else {
+      const lack = Math.ceil(total*0.9) - correct;
+      body = `
+        <div class="score-circle" style="background:conic-gradient(var(--terracotta) ${pct*3.6}deg, var(--cream-deep) 0deg)">
+          <span class="val">${pct}<small>点</small></span>
+        </div>
+        <p class="lead">${pct}点、ここまでお疲れさまでした。<br>あと <strong>${lack}問</strong> で合格です。すごく惜しい！</p>
+        <div class="callout">気になる単元のお話パートをかるく読み返してから、もう一度挑戦してみてくださいね。<br>何度でも、ぜんぶ無料で挑戦できます☺︎</div>`;
+    }
+    root.innerHTML = `
+      <div class="screen" style="text-align:center">
+        <div class="story-illust">${passed?'🌸':'🌿'}</div>
+        <h1>${passed?'認定です！':'もう少し！'}</h1>
+        ${body}
+        <div class="row">
+          <button class="btn sub" onclick="go('map')">地図にもどる</button>
+          <button class="btn forest" onclick="startFinal()">もう一度テスト</button>
+        </div>
+        ${passed?'<div class="warmline">何度でも挑戦OK。100点も狙えますよ☺︎</div>':''}
+      </div>`;
+    tiny.textContent = `最終テスト：${correct}/${total}　最高記録 ${state.bestFinal}点`;
+  }
+};
+
+/* ============ EVENT HELPERS ============ */
+function answerQuiz(idx, qi, correct, picked){
+  go('quiz', {idx, qi, correct, picked, shown:true});
+}
+function answerFinal(orderStr, qi, correct, picked){
+  const order = orderStr.split(',').map(Number);
+  go('finalQuiz', {order, qi, correct, picked, shown:true});
+}
+function startFinal(){
+  const order = [...Array(FINAL_TEST.length).keys()].sort(()=>Math.random()-0.5);
+  go('finalQuiz', {order, qi:0, correct:0});
+}
+
+/* ============ START ============ */
+window.go = go;
+window.answerQuiz = answerQuiz;
+window.answerFinal = answerFinal;
+window.startFinal = startFinal;
+go('welcome');
+</script>
+</body>
+</html>
